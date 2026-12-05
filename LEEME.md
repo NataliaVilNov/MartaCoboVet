@@ -82,22 +82,37 @@ dirección que no existe.
 5. Tiempo. Un dominio nuevo tarda meses en coger posiciones, así que cuanto antes
    se publique, antes empieza a contar.
 
-**Zonas.** La web no se presenta como un servicio local de Badajoz: todas las páginas
-hablan primero de toda España, y Badajoz aparece solo como punto de partida. Las
-comunidades nombradas son Andalucía, Castilla y León, Castilla-La Mancha, la Comunidad
-de Madrid y Extremadura, más el resto de España y Europa.
+**Zonas.** Las paginas hablan de Espana y Europa, sin enumerar comunidades. En la
+pagina de precompra la cobertura se ensena con un mapa, no con una lista.
 
-Aparecen en cuatro sitios:
+Las comunidades solo siguen apareciendo en dos sitios que el visitante no lee, y que
+son los que trabajan para las busquedas con nombre de sitio:
 
-- La lista "Dónde me desplazo" de `precompra.html` y de la versión inglesa, que además
-  nombra provincias (Sevilla, Córdoba, Huelva, Salamanca, Valladolid, Toledo, Ciudad Real,
-  Badajoz y Cáceres). Son las palabras que la sacan en búsquedas con nombre de sitio, así
-  que si se añade o se quita una comunidad conviene añadir o quitar sus provincias aquí.
-- La pregunta "¿Dónde se hace el examen?". Si se cambia ese texto hay que cambiarlo también
-  en el bloque de datos estructurados `FAQPage` de la misma página, porque Google exige que
-  coincidan palabra por palabra.
-- El campo `areaServed` de los datos estructurados de las 14 páginas.
-- Las descripciones de inicio, servicios, contacto y sobre mí.
+- La descripcion de `precompra.html` y de `horse-pre-purchase-examination-spain.html`,
+  que es el texto que sale debajo del titulo en los resultados de Google.
+- El campo `areaServed` de los datos estructurados de las 14 paginas.
+
+Si tampoco se quieren ahi, se borran de esos dos sitios y la web deja de nombrarlas
+por completo, a costa de perder posiciones en busquedas del tipo
+"precompra caballos Andalucia".
+
+## El mapa de la pagina de precompra
+
+El mapa va escrito dentro del HTML, no es una imagen enlazada, para que coja los
+colores de la web. Esta en `precompra.html` y en la version inglesa, dentro de un
+`<svg class="es-map">`, y hay una copia suelta en `assets/mapa-espana-provincias.svg`.
+
+Lo dibuja el guion `gen_mapa.py`, que no se publica. Parte de coordenadas reales de
+latitud y longitud: el contorno de la peninsula, Baleares y Canarias, y las 50
+capitales de provincia. No lleva las fronteras entre provincias, porque para eso hace
+falta un archivo de cartografia que no habia manera de descargar; cada provincia se
+marca con un punto dorado, y al pasar el raton por encima sale su nombre.
+
+Para cambiar los colores se tocan estas reglas de `assets/site.css`:
+
+- `.es-land path`, el relleno y el trazo de la costa.
+- `.es-dots circle`, los puntos de las provincias.
+- `.es-inset`, el recuadro de Canarias.
 
 ## Fotos
 
@@ -107,3 +122,14 @@ muestran siempre en dos columnas, también en móvil.
 
 Quedan sin usar, por si hacen falta más adelante: `diagnostico-movil.webp`,
 `fisioterapia-quiropraxia.webp`, `precompra.webp` y `seguimiento-clinico.webp`.
+
+## Navegacion de la pagina de servicios
+
+Debajo del titulo "Servicios" hay una lista de areas en la que cada palabra es un
+enlace que baja a su apartado. Los apartados llevan `id="ortopedia"`, `id="tratamiento"`,
+`id="medicina"` e `id="precompra"` (en ingles, `orthopaedics`, `treatment`, `medicine`
+y `pre-purchase`). Si se renombra o se mueve un apartado hay que revisar los enlaces
+de esa lista, que estan en el bloque `<ul class="hero-areas area-nav">`.
+
+La regla `section[id]{scroll-margin-top}` de `assets/site.css` es la que evita que la
+cabecera fija tape el titulo al llegar.
