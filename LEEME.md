@@ -53,20 +53,22 @@ Lo que ya lleva la web:
   y preguntas frecuentes en las dos páginas de precompra.
 - Un título y una descripción distintos en cada página.
 
-**El dominio.** La web se publica en `https://martacobo.vet/`, y todas las direcciones
-del `canonical`, del `hreflang`, del `sitemap.xml` y del `robots.txt` ya apuntan ahí.
-Comprobado: 157 direcciones, todas correctas. Si algún día cambia el dominio hay que
-sustituirlo en los 14 HTML y en esos dos archivos, porque si no Google indexa una
-dirección que no existe.
+**El dominio.** La web se publica en `https://martacobovet.com/`, y todas las direcciones
+del `canonical`, del `hreflang`, del `sitemap.xml` y del `robots.txt` apuntan ahí.
+Comprobado: 155 direcciones, todas correctas.
 
-**Al subirla al alojamiento**, tres ajustes que no están en los archivos:
+**Cómo se publica.** La sirve GitHub Pages desde el repositorio
+`NataliaVilNov/MartaCoboVet`, rama `main`. Quien manda sobre el dominio es el archivo
+`CNAME` de la raíz: contiene una sola línea con `martacobovet.com`.
 
-1. Forzar `https`. Si la web responde también por `http` sin redirigir, Google ve dos
-   webs distintas con el mismo contenido.
-2. Redirigir `www.martacobo.vet` a `martacobo.vet`, que es la forma sin `www` que usan
-   todos los `canonical`. Si las dos responden sin redirección, pasa lo mismo.
-3. Comprobar que `https://martacobo.vet/` enseña la página de inicio sin que haga falta
-   escribir `index.html`, porque esa es la dirección que declara el `canonical`.
+Si algún día cambia el dominio hay que tocar tres cosas, y las tres o no sirve de nada:
+
+1. El archivo `CNAME`.
+2. Las 155 direcciones de los 14 HTML, el `sitemap.xml` y el `robots.txt`.
+3. El DNS del dominio nuevo, apuntando a GitHub Pages.
+
+De `https` y de redirigir `www.martacobovet.com` al dominio sin `www` se encarga
+GitHub Pages por su cuenta, no hay que configurarlo.
 
 **Lo que no se arregla desde la web.** Para que la llamen por búsquedas del tipo
 "examen precompra caballos" pesa tanto o más lo de fuera:
