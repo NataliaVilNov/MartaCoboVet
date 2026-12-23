@@ -70,6 +70,20 @@ Si algún día cambia el dominio hay que tocar tres cosas, y las tres o no sirve
 De `https` y de redirigir `www.martacobovet.com` al dominio sin `www` se encarga
 GitHub Pages por su cuenta, no hay que configurarlo.
 
+**Google Search Console.** La web está dada de alta como propiedad de dominio
+(`sc-domain:martacobovet.com`), verificada por DNS, así que cubre también las
+versiones con `www` y con `http`.
+
+El 23 de diciembre de 2026 se envió el sitemap (`https://martacobovet.com/sitemap.xml`,
+estado Correcto, 14 páginas descubiertas) y se pidió la indexación de diez páginas.
+Google admite **diez peticiones al día**; ese día se agotaron. Las cuatro que faltan
+las encontrará por el sitemap, sin hacer nada.
+
+Antes de eso Google solo conocía cinco direcciones de la web, con una sola indexada.
+El motivo que daba, "página alternativa con etiqueta canónica adecuada", era el
+rastro del dominio que no existía. Si vuelve a aparecer ese aviso después de un
+cambio, lo primero que hay que mirar es el `canonical` y el `CNAME`.
+
 **Lo que no se arregla desde la web.** Para que la llamen por búsquedas del tipo
 "examen precompra caballos" pesa tanto o más lo de fuera:
 
